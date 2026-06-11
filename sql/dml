@@ -1,0 +1,27 @@
+DML:=> data manupaltion Language
+
+
+to insert record in table
+INSERT INTO product(productname,price,description)values('laptop',70000,'lenovo laptop i11')
+
+INSERT INTO customer(cname,email,address,zipcode,contact)values('Dakhs','dakhs@gmail.com','101 main street',390005,'90999999');
+
+INSERT INTO customer(cname,email,address,zipcode,contact)values('Dakhs kothari','dakhskkk@gmail.com','101 main street',390002,'905599999');
+INSERT INTO customer(cname,email,address,zipcode,contact)
+values('Manthan','manthan@gmail.com','101 main street',390005,'90999999');
+INSERT INTO customer(cname,email,address,zipcode,contact)values('fenny','fenny@gmail.com','1022 surat',390005,'90999999');
+INSERT INTO customer(cname,email,address,zipcode,contact)values('Ishant','ishant@gmail.com','1022 surat',390005,'90999999');
+INSERT INTO customer(cname,email,address,zipcode,contact)values('meet','meet@gmail.com','1022 surat',390005,'90999999');
+
+
+UPDATE customer SET address = '101 main street ,sachin' where cid=4
+
+DELETE FROM customer WHERE cid=6;
+
+
+INSERT INTO  projectwork(empid,KRA)VALUES(1,"Web Design");
+INSERT INTO  projectwork(empid,KRA)VALUES(2,"Coding");
+INSERT INTO  projectwork(empid,KRA)VALUES(3,"Testing");
+INSERT INTO  projectwork(empid,KRA)VALUES(4,"Marketing");
+INSERT INTO  projectwork(empid,KRA)VALUES(5,"BDE");
+INSERT INTO  projectwork(empid,KRA)VALUES(6,"Graphics desihn");

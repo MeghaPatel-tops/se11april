@@ -1,0 +1,187 @@
+Dql:=>data query Language
+
+select:=>To retrive data
+SELECT * FROM `customer`;
+
+=================================================
+
+To retrive selected column
+SELECT cname,email from customer;
+
+=================================================
+
+The SQL SELECT DISTINCT Statement
+The SELECT DISTINCT statement is used to return only distinct (unique) values.
+
+In a table, a column may contain several duplicate values - and sometimes you want to list only the unique values.
+SELECT DISTINCT(cname) FROM `customer`
+
+=================================================
+The SQL WHERE Clause
+The WHERE clause is used to filter records.
+
+The WHERE clause is used to extract only those records that fulfill a specific condition.
+SELECT * FROM `customer` WHERE cid =1
+=================================================
+The SQL ORDER BY
+The ORDER BY keyword is used to sort the result-set in ascending or descending order.
+
+The ORDER BY keyword sorts the result-set in ascending order (ASC) by default.
+
+SELECT * from customer ORDER BY cname ASC;
+
+SELECT * from customer ORDER BY cname DESC;
+=================================================
+The SQL AND Operator
+The WHERE clause can contain one or many AND operators.
+
+The AND operator is used to filter records based on more than one condition.
+SELECT * FROM employee WHERE city="Surat" AND salary >=50000
+=================================================
+The SQL OR Operator
+The WHERE clause can contain one or more OR operators.
+
+The OR operator is used to filter records based on more than one condition.
+SELECT * FROM employee WHERE city="Surat" OR salary >=50000;
+
+=================================================
+The NOT Operator
+The NOT operator is used in the WHERE clause to return all records that DO NOT match the specified criteria. It reverses the result of a condition from true to false and vice-versa.
+SELECT * FROM `employee` WHERE not city ="Surat"
+
+=================================================
+
+The SELECT limit clause is used to limit the number of records to return.
+
+SELECT * FROM employee LIMIT 0,5;
+SELECT * FROM employee LIMIT 5,5;
+
+=================================================
+The most commonly used SQL aggregate functions are:
+
+MIN() - returns the smallest value of a column
+MAX() - returns the largest value of a column
+COUNT() - returns the number of rows in a set
+SUM() - returns the sum of a numerical column
+AVG() - returns the average value of a numerical column
+Aggregate functions ignore null values (except for COUNT(*)).
+SELECT min(salary),empid,name from employee;
+SELECT max(salary),empid,name from employee;
+SELECT sum(salary) from employee;
+SELECT avg(salary) from employee;
+SELECT COUNT(*) from employee WHERE city="Surat"
+
+
+=================================================
+The SQL LIKE Operator
+The LIKE operator is used in a WHERE clause to search for a specified pattern within a column's text data.
+
+There are two wildcards often used in conjunction with the LIKE operator:
+
+A percent sign % - represents zero, one, or multiple characters
+A underscore sign _ - represents a single character
+SELECT * from employee WHERE name  LIKE 'a%';
+SELECT * from employee WHERE name  LIKE '%a';
+
+=================================================
+The SQL IN Operator
+The IN operator is used in the WHERE clause to check if a specified column's value matches any value within a provided list.
+
+The IN operator functions as a shorthand for multiple OR conditions, making queries shorter and more readable.
+SELECT * FROM `employee` WHERE city IN('Surat','Rajkot','Daman','Hy');
+
+=================================================
+
+The SQL BETWEEN Operator
+The BETWEEN operator is used in the WHERE clause to select values within a specified range.
+
+The range is inclusive - the beginning and end values of the range are included in the results.
+SELECT * FROM `employee` WHERE  salary BETWEEN 50000 AND 70000
+
+
+=================================================
+SQL Aliases
+An alias is created with the AS keyword, and is often used to make a column name more readable.
+
+An alias only exists for the duration of that query.
+SELECT sum(salary) AS TotalSalaryOfSurat from employee where city="Surat";
+=============================================
+SQL INNER JOIN
+The INNER JOIN returns only rows that have matching values in both tables.
+
+Tip: You can use just JOIN instead of INNER JOIN, as INNER is the default join type.
+SELECT * FROM `projectwork` JOIN employee on projectwork.empid = employee.empid WHERE KRA = "coding";
+
+
+The LEFT JOIN returns all rows from the left table (table1), and only the matched rows from the right table (table2).
+
+If there is no match in the right table, the result for the columns from the right table will be NULL.
+
+The LEFT JOIN and LEFT OUTER JOIN keywords are equal - the OUTER keyword is optional.
+
+SQL LEFT JOIN
+SELECT * FROM `projectwork` LEFT JOIN employee on projectwork.empid = employee.empid ;
+
+
+SQL RIGHT JOIN
+The RIGHT JOIN returns all rows from the right table (table2), and only the matched rows from the left table (table1).
+
+If there is no match in the left table, the result for the columns from the left table will be NULL.
+
+The RIGHT JOIN and RIGHT OUTER JOIN keywords are equal - the OUTER keyword is optional.
+SELECT * FROM `projectwork` RIGHT JOIN employee on projectwork.empid = employee.empid;
+
+
+============================================================================================
+The SQL GROUP BY Statement
+The GROUP BY statement is used to group rows that have the same values into summary rows, like "Find the number of customers in each country".
+
+The GROUP BY statement is almost always used in conjunction with aggregate functions, like COUNT(), MAX(), MIN(), SUM(), AVG(), to perform calculations on each group.
+
+SELECT city,sum(salary) as totalEmployee FROM employee GROUP BY city;
+SELECT city,COUNT(empid) as totalEmployee FROM employee GROUP BY city;
+
+============================================================
+
+The SQL HAVING Clause
+The HAVING clause is used to filter the results of a GROUP BY query based on aggregate functions.
+
+Unlike the WHERE clause, which filters individual rows before grouping, the HAVING clause filters groups after the aggregation has been performed.
+SELECT city,AVG(salary) as avgSlaray FROM employee GROUP BY city HAVING avgSlaray>60000 ;
+
+
+An SQL view is a virtual table based on the result-set of an SQL statement. An SQL view contains rows and columns, just like a real table. The fields in the view are fields from one or more real tables in the database.
+
+You can add SQL statements and functions to a view and present the data as if it were coming from one single table.
+
+A view is created with the CREATE VIEW statement.
+CREATE VIEW empview as SELECT name,email,salary from employee
+
+
+What is a Stored Procedure?
+A stored procedure is a precompiled SQL code that can be saved and reused.
+
+If you have an SQL query that you write over and over again, save it as a stored procedure, and then just call it to execute it.
+
+A stored procedure can also have parameters, so it can act based on the parameter value(s) that is passed.
+CREATE PROCEDURE getAllEmp()
+SELECT * from employee
+
+ CALL getAllEmp();
+
+ CREATE PROCEDURE getEmpById(id int)
+SELECT * from employee where empid=id;
+CALL getEmpById(4)
+
+
+CREATE TRIGGER updateEmpTrigger AFTER UPDATE ON employee
+FOR EACH ROW
+INSERT into temptbl(empid,oldempname,newempname,timeof)VALUES(old.empid,old.name,new.name,now());
+
+START TRANSACTION;
+DELETE FROM employee where empid=19;
+COMMIT;
+
+START TRANSACTION;
+DELETE FROM employee where empid=8;
+ROLLBACK;

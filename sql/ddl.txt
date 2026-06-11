@@ -1,0 +1,26 @@
+
+https://www.apachefriends.org/download.html
+DDL - Data Definition Language
+
+
+CREATE DATABASE crmdb;
+
+CREATE TABLE customer (cid int PRIMARY KEY AUTO_INCREMENT,cname varchar(30),email varchar(50) ,address varchar (200), zipcode varchar(20))
+
+ALTER TABLE customer add dateofbirth date
+
+ALTER TABLE customer DROP dateofbirth;
+
+DROP TABLE customer
+
+product pid pk
+productname
+price
+description
+
+CREATE TABLE product(pid int PRIMARY KEY AUTO_INCREMENT, productname varchar(30), price float, description varchar(100));
+
+CREATE TABLE projectWork (projectId int PRIMARY KEY, empid int,KRA varchar(100),FOREIGN KEY(empid) REFERENCES employee(empid))
+
+ALTER TABLE `projectwork` CHANGE `projectId` `projectId` INT(11) NOT NULL AUTO_INCREMENT;
+
